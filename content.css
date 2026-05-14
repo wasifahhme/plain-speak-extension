@@ -1,0 +1,23 @@
+.plainspeak-loading {
+  background: linear-gradient(90deg, #e8f4fd 25%, #c5e3f7 50%, #e8f4fd 75%);
+  background-size: 200% 100%;
+  animation: plainspeak-shimmer 1.4s infinite;
+  border-radius: 3px;
+  color: transparent !important;
+  user-select: none;
+}
+
+@keyframes plainspeak-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.plainspeak-done {
+  background-color: #eaf7f0;
+  border-radius: 2px;
+  transition: background-color 0.6s ease;
+}
+
+.plainspeak-done:hover {
+  background-color: #d1f0e2;
+}

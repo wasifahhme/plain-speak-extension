@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlainSpeak</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22253a;
+      --border: #2e3350;
+      --accent: #4f8ef7;
+      --accent-glow: #4f8ef720;
+      --green: #3dd68c;
+      --green-glow: #3dd68c20;
+      --text: #e8eaf6;
+      --muted: #7b82a8;
+      --danger: #f76f6f;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      width: 320px;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .header-text h1 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+
+    .header-text p {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .body {
+      padding: 16px 20px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .api-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .api-input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .api-input:focus {
+      border-color: var(--accent);
+    }
+
+    .api-input::placeholder {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .save-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      color: var(--text);
+      font-size: 12px;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .save-btn:hover {
+      background: var(--accent-glow);
+      border-color: var(--accent);
+    }
+
+    .api-hint {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .api-hint a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 16px 0;
+    }
+
+    .main-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .main-btn.simplify {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 0 0 0 var(--accent-glow);
+    }
+
+    .main-btn.simplify:hover:not(:disabled) {
+      background: #6ba0f9;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    .main-btn.restore {
+      background: var(--green-glow);
+      border: 1px solid var(--green);
+      color: var(--green);
+    }
+
+    .main-btn.restore:hover:not(:disabled) {
+      background: #3dd68c30;
+    }
+
+    .main-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .progress-wrap {
+      display: none;
+      margin-top: 12px;
+    }
+
+    .progress-wrap.visible {
+      display: block;
+    }
+
+    .progress-bar-track {
+      background: var(--surface2);
+      border-radius: 999px;
+      height: 4px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .status-pill.active {
+      background: var(--green-glow);
+      color: var(--green);
+      border: 1px solid #3dd68c40;
+    }
+
+    .status-pill.idle {
+      background: var(--surface2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .dot.pulse {
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .error-msg {
+      background: #f76f6f15;
+      border: 1px solid #f76f6f30;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--danger);
+      margin-top: 12px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .tip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+
+    .tip strong {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-mark">P</div>
+    <div class="header-text">
+      <h1>PlainSpeak</h1>
+      <p>Simplify any webpage instantly</p>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="section-label">Anthropic API Key</div>
+    <div class="api-input-row">
+      <input type="password" class="api-input" id="apiKey" placeholder="sk-ant-..." />
+      <button class="save-btn" id="saveKey">Save</button>
+    </div>
+    <p class="api-hint">Get a free key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></p>
+
+    <hr class="divider" />
+
+    <div id="statusPill" class="status-pill idle">
+      <div class="dot"></div>
+      <span id="statusText">Original text</span>
+    </div>
+
+    <button class="main-btn simplify" id="mainBtn">
+      <span id="btnIcon">✦</span>
+      <span id="btnLabel">Simplify this page</span>
+    </button>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <p class="progress-label" id="progressLabel">Simplifying text...</p>
+    </div>
+
+    <div class="error-msg" id="errorMsg"></div>
+
+    <div class="tip" id="tip">
+      <strong>How it works:</strong> PlainSpeak reads each paragraph on this page and rewrites it using simpler, everyday words — same meaning, easier to read.
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
