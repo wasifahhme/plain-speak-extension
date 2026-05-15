@@ -8,6 +8,12 @@ Works on Wikipedia, news articles, legal documents, academic papers, or any webp
 
 ---
 
+## How it looks
+
+The extension highlights simplified text in green so you always know what changed. Hit the button again to restore the original anytime.
+
+---
+
 ## Install (takes 2 minutes)
 
 Chrome doesn't require a Web Store listing to install extensions — you can load them directly.
@@ -43,7 +49,7 @@ PlainSpeak uses Claude AI (by Anthropic) to simplify text. You need a free API k
 
 Anthropic gives new accounts free credits to get started. A typical Wikipedia article costs less than $0.01 to simplify.
 
-Paste your key into the extension popup the first time you use it. It's saved locally on your computer — never sent anywhere except Anthropic's API directly.
+**Paste your key into the extension popup** the first time you use it. It's saved locally on your computer — never sent anywhere except Anthropic's API directly.
 
 ---
 
@@ -66,17 +72,50 @@ Paste your key into the extension popup the first time you use it. It's saved lo
 
 ---
 
+## Tech stack
+
+- Chrome Extension Manifest V3
+- Vanilla JS (no build step needed)
+- Claude Haiku via Anthropic API
+
+---
+
 ## Contributing
 
 PRs welcome. Some ideas for improvements:
 
 - Right-click to simplify just selected text
 - Adjustable reading level (ELI5, middle school, plain English)
-- Support for Firefox and Edge
-- Highlight toggle to show or hide the green markers
+- Support for Firefox / Edge
+- Highlight toggle to show/hide the green markers
 
 ---
 
 ## License
 
 MIT — free to use, modify, and share.
+
+
+
+## New in v2.0
+
+### Inline Selection Toggle
+Highlight any word, sentence, or paragraph on a simplified page and a small popup appears near your cursor with three options. If the selected text has a simplified version, you'll see a toggle button — "↺ Original" to flip back, or "✦ Simplified" to flip forward. Toggled-back text turns amber so you can visually tell it apart from the green simplified text. Selecting the entire page (Ctrl+A / Cmd+A) suppresses the popup since the full restore button in the extension already handles that.
+
+### Clipboard
+The extension popup now has two tabs — Simplify and Clipboard. Highlight any text on any page, click Save in the inline popup, and it gets stored inside the extension. Each saved item shows the simplified text and the original side by side, a clickable source URL so you know where it came from, and a timestamp. You can copy, share, or delete individual items. Everything persists across sessions and is capped at 50 entries.
+
+### Share
+Available both from the inline popup and from saved items in the Clipboard tab. Clicking Share copies a ready-to-paste text block to your clipboard — the simplified version up top, the original underneath, the source URL, and a PlainSpeak watermark so whoever receives it knows how it was simplified.
+
+Example of what gets copied:
+
+✦ Simplified by PlainSpeak
+
+"Hot is the opposite of cold."
+
+Original: "Hot is therefore the antithesis of cold."
+
+Source: https://en.wikipedia.org/wiki/...
+
+Get PlainSpeak → github.com/wasifahhme/plainspeak-extension
